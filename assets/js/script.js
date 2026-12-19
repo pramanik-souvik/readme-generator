@@ -6,6 +6,7 @@ document.addEventListener('DOMContentLoaded', function() {
     const techSelect = document.getElementById('technologies');
     const themeSelect = document.getElementById('theme');
     const downloadBtn = document.getElementById('download-btn');
+    const generateBtn = document.getElementById('generate-btn');
 
     let markdownContent = '';
 
@@ -75,16 +76,18 @@ document.addEventListener('DOMContentLoaded', function() {
             content += '\n';
         }
 
+        // Logos are shown in the on-page preview only; they are not part of the exported Markdown.
+        let logosHTML = '';
+        let logosInsertAt = -1;
         if(technologies.length>0){
             content += `## Technologies Used\n\n`;
-            let logosHTML = '';
             technologies.forEach(t => {
                 if(techLogos[t]) logosHTML += `<img src="${techLogos[t]}" alt="${t}" title="${t}" style="height:25px;margin-right:5px;margin-bottom:5px;">`;
                 content += `![${t}](https://img.shields.io/badge/-${encodeURIComponent(t)}-blue?style=flat-square) `;
             });
             content += '\n\n';
-            preview.innerHTML = marked.parse(content) + `<p>${logosHTML}</p>`;
-        } else preview.innerHTML = marked.parse(content);
+            logosInsertAt = content.length;
+        }
 
         if(screenshot) content += `![Project Screenshot](${screenshot})\n\n`;
         if(liveDemo) content += `[Live Demo](${liveDemo})\n\n`;
@@ -100,6 +103,12 @@ document.addEventListener('DOMContentLoaded', function() {
         }
 
         markdownContent = content;
+
+        // Render the full README so every section appears in the preview, not just the first few.
+        const previewMarkdown = (logosHTML && logosInsertAt >= 0)
+            ? content.slice(0, logosInsertAt) + `<p>${logosHTML}</p>\n\n` + content.slice(logosInsertAt)
+            : content;
+        preview.innerHTML = marked.parse(previewMarkdown);
         preview.classList.add('show');
     }
 
@@ -109,6 +118,13 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 
     techSelect.addEventListener('change', updatePreview);
+    // License is a <select>, so it fires 'change' (not 'input') in most browsers.
+    document.getElementById('license').addEventListener('change', updatePreview);
+
+    generateBtn?.addEventListener('click', () => {
+        updatePreview();
+        preview.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
 
     copyBtn.addEventListener('click', () => {
         if(!markdownContent) return;

@@ -7,6 +7,8 @@
 
 A browser-based tool for building a `README.md` for your GitHub project. Fill in a form, watch the README render next to it, then copy it or download the file. There is no build step and no backend: it is a single HTML page.
 
+**[Live demo](https://pramanik-souvik.github.io/readme-generator/)**
+
 ## Interface
 
 **Dark theme**
@@ -32,7 +34,7 @@ The left panel holds the form. The right panel shows the rendered README as you 
 
 ## Getting Started
 
-You don't need to install anything. Clone the repo and open the page:
+You don't need to install anything. Use the [live demo](https://pramanik-souvik.github.io/readme-generator/), or clone the repo and open the page:
 
 ```bash
 git clone https://github.com/pramanik-souvik/readme-generator.git
@@ -53,7 +55,7 @@ python3 -m http.server 8000
 
 1. Fill in the project details in the **Project Information** panel.
 2. Pick the technologies you used and a license.
-3. Check the **README Preview** panel on the right.
+3. Check the **README Preview** panel on the right. It updates as you type, and **Generate README** rebuilds it and scrolls to it.
 4. Click **Copy to Clipboard** or **Download README.md**.
 5. Click **Reset Form** to start over.
 
