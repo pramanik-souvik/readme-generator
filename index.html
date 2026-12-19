@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GitHub README Generator</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <!-- Choices.js for searchable multi-select -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/choices.js/public/assets/styles/choices.min.css">
+</head>
+<body>
+<div class="container">
+    <header class="header-flex">
+        <div>
+            <h1><i class="fab fa-github"></i> GitHub README Generator</h1>
+            <p>Create professional README.md files for your GitHub projects with this easy-to-use generator</p>
+        </div>
+        <div class="theme-wrapper">
+            <label for="theme"><i class="fas fa-palette"></i> Theme:</label>
+            <select id="theme" class="short-dropdown">
+                <option value="dark">Dark</option>
+                <option value="light">Light</option>
+                <option value="blue">Blue</option>
+                <option value="green">Green</option>
+            </select>
+        </div>
+    </header>
+
+    <div class="main-content">
+        <section class="form-section">
+            <div class="section-title">
+                <i class="fas fa-edit"></i>
+                <h2>Project Information</h2>
+            </div>
+
+            <!-- Project info fields -->
+            <div class="form-group">
+                <label for="project-title">Project Title</label>
+                <input type="text" id="project-title" placeholder="Enter your project title">
+            </div>
+            <div class="form-group">
+                <label for="project-description">Project Description</label>
+                <textarea id="project-description" placeholder="Describe your project..."></textarea>
+            </div>
+            <div class="form-group">
+                <label for="project-features">Features</label>
+                <textarea id="project-features" placeholder="List the main features of your project (one per line)"></textarea>
+            </div>
+            <div class="form-group">
+                <label for="installation">Installation Instructions</label>
+                <textarea id="installation" placeholder="How to install your project?"></textarea>
+            </div>
+            <div class="form-group">
+                <label for="usage">Usage</label>
+                <textarea id="usage" placeholder="How to use your project?"></textarea>
+            </div>
+            <div class="form-group">
+                <label for="technologies">Technologies & Libraries Used</label>
+                <select id="technologies" multiple>
+                    <option value="HTML">HTML</option>
+                    <option value="CSS">CSS</option>
+                    <option value="JavaScript">JavaScript</option>
+                    <option value="TypeScript">TypeScript</option>
+                    <option value="Python">Python</option>
+                    <option value="NumPy">NumPy</option>
+                    <option value="Pandas">Pandas</option>
+                    <option value="Matplotlib">Matplotlib</option>
+                    <option value="Seaborn">Seaborn</option>
+                    <option value="PyTorch">PyTorch</option>
+                    <option value="Transformers">Transformers</option>
+                    <option value="React">React</option>
+                    <option value="Node.js">Node.js</option>
+                    <option value="Java">Java</option>
+                    <option value="C">C</option>
+                    <option value="C++">C++</option>
+                    <option value="C#">C#</option>
+                    <option value="Ruby">Ruby</option>
+                    <option value="Rails">Rails</option>
+                    <option value="Rust">Rust</option>
+                    <option value="R">R</option>
+                    <option value="Go">Go</option>
+                    <option value="Kotlin">Kotlin</option>
+                    <option value="Swift">Swift</option>
+                    <option value="Julia">Julia</option>
+                    <option value="ObjectiveC">Objective-C</option>
+                    <option value="Spring Boot">Spring Boot</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="license">License</label>
+                <select id="license">
+                    <option value="">Choose a license</option>
+                    <option value="MIT">MIT License</option>
+                    <option value="Apache-2.0">Apache License 2.0</option>
+                    <option value="GPL-3.0">GNU GPL v3</option>
+                    <option value="BSD-3-Clause">BSD 3-Clause</option>
+                    <option value="Unlicense">The Unlicense</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="screenshot">Project Screenshot URL</label>
+                <input type="text" id="screenshot" placeholder="Enter image URL for project screenshot">
+            </div>
+
+            <div class="form-group">
+                <label for="live-demo">Live Demo URL</label>
+                <input type="text" id="live-demo" placeholder="Enter your live demo URL">
+            </div>
+
+            <div class="form-group">
+                <label for="contribution">Contribution Guidelines</label>
+                <textarea id="contribution" placeholder="How others can contribute to your project..."></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="author">Author</label>
+                <input type="text" id="author" placeholder="Your name">
+            </div>
+
+            <div class="form-group">
+                <label for="github-username">GitHub Username</label>
+                <input type="text" id="github-username" placeholder="Your GitHub username">
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" placeholder="Your email address">
+            </div>
+
+            <div class="actions">
+                <button class="btn" id="generate-btn"><i class="fas fa-sync-alt"></i> Generate README</button>
+                <button class="btn btn-secondary" id="reset-btn"><i class="fas fa-undo"></i> Reset Form</button>
+            </div>
+        </section>
+
+        <section class="preview-section">
+            <div class="section-title">
+                <i class="fas fa-eye"></i>
+                <h2>README Preview</h2>
+            </div>
+            <div class="preview" id="preview">
+                <p>Type in the fields to see live updates here...</p>
+            </div>
+            <div class="actions">
+                <button class="btn btn-secondary" id="copy-btn"><i class="fas fa-copy"></i> Copy to Clipboard</button>
+                <button class="btn" id="download-btn"><i class="fas fa-download"></i> Download README.md</button>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p>GitHub README Generator &copy; 2023 | Created with ❤️ for developers</p>
+    </footer>
+</div>
+
+<div class="toast" id="toast">
+    <i class="fas fa-check-circle"></i>
+    <span>README copied to clipboard!</span>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/choices.js/public/assets/scripts/choices.min.js"></script>
+<script src="assets/js/script.js"></script>
+</body>
+</html>
